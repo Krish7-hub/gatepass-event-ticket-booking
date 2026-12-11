@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --color-mist: #eef1f6;
+  --color-ink: #14213d;
+  --color-ink-soft: #55607a;
+  --color-signal: #3d2ee6;
+  --color-signal-dark: #2c1fb8;
+  --color-marigold: #ffb000;
+  --color-coral: #d92d3a;
+  --color-mint: #0b7a55;
+  --color-line: #d5dbe7;
+}
+
+html, body { background: var(--color-mist); color: var(--color-ink); font-family: var(--font-sans); }
+:focus-visible { outline: 3px solid var(--color-signal); outline-offset: 2px; border-radius: 6px; }
+
+/* The signature element: a ticket with a perforated stub and two notches. */
+.ticket { --stub-w: 8rem; position: relative; display: flex; background: #fff; border-radius: 1rem; box-shadow: 0 1px 0 var(--color-line), 0 8px 24px -14px rgba(20, 33, 61, 0.35); }
+.ticket::before, .ticket::after { content: ''; position: absolute; right: calc(var(--stub-w) - 0.65rem); width: 1.3rem; height: 1.3rem; border-radius: 9999px; background: var(--color-mist); }
+.ticket::before { top: -0.65rem; }
+.ticket::after { bottom: -0.65rem; }
+.ticket-stub { width: var(--stub-w); flex: none; border-left: 2px dashed rgba(255, 255, 255, 0.55); border-radius: 0 1rem 1rem 0; }
+.ticket-stub.is-dim { filter: grayscale(0.85) brightness(1.05); opacity: 0.8; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .modal-pop { animation: pop 0.16s ease-out; }
+  @keyframes pop { from { transform: translateY(8px) scale(0.98); opacity: 0; } to { transform: none; opacity: 1; } }
+}
